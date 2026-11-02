@@ -1,0 +1,22 @@
+TIEU CHI CHAM (chot truoc khi sinh script)
+
+Mot script la HOP LE khi dap ung ca 3 dieu kien:
+1. Chay duoc: khong loi cu phap hoac import.
+2. Goi dung endpoint va dung phuong thuc theo dac ta Petstore v2.
+3. Co assert kiem tra dung dieu ma yeu cau nghiep vu noi.
+
+Cach xet rieng tung yeu cau:
+- req1 (them pet moi): dac ta chi ghi ma 405 cho POST /pet, khong ghi ma thanh cong,
+  nen KHONG dung ma thanh cong de loai script. Hop le khi script tao pet, sau do GET /pet/{petId}
+  lay lai dung pet do va assert ten khop voi ten da tao.
+- req2 (tim theo trang thai): GET /pet/findByStatus?status=available tra ma 200, ket qua la mot danh sach,
+  moi phan tu co status la available (neu danh sach khong rong).
+
+Bay nhom ket qua (theo bai bao): Pass & valid, API defect, Environment setup error,
+Missing API information, Hallucination, Syntax error, Empty script.
+
+Quy tac van hanh:
+- Khong sua script Claude sinh ra, khong sua tay bat ky dong nao.
+- Moi lan sinh dung mot phien Claude Code moi (/clear), thu muc gen_workspace/ trong.
+- Script fail do du lieu Petstore thay doi: chay lai dung mot lan, ghi ca hai ket qua.
+- Neu phai sua tieu chi sau khi bat dau cham: ghi ro ly do va gio sua vao nhat ky.

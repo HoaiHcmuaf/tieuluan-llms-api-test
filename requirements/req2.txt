@@ -1,0 +1,1 @@
+As a customer, I want to find pets by their status, so that I can see which pets are available.
