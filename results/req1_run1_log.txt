@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/hoaitran/tieuluan-llms-api-test/venv_tieuluan/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/hoaitran/tieuluan-llms-api-test
+collecting ... collected 6 items
+
+generated_scripts/req1_run1.py::test_add_pet_returns_created_pet PASSED  [ 16%]
+generated_scripts/req1_run1.py::test_created_pet_can_be_viewed PASSED    [ 33%]
+generated_scripts/req1_run1.py::test_two_pets_get_different_ids PASSED   [ 50%]
+generated_scripts/req1_run1.py::test_view_pet_that_was_never_added_returns_404 PASSED [ 66%]
+generated_scripts/req1_run1.py::test_view_pet_with_invalid_id_is_rejected PASSED [ 83%]
+generated_scripts/req1_run1.py::test_add_pet_with_invalid_body_is_rejected PASSED [100%]
+
+=============================== warnings summary ===============================
+venv_tieuluan/lib/python3.9/site-packages/urllib3/__init__.py:35
+  /Users/hoaitran/tieuluan-llms-api-test/venv_tieuluan/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 6 passed, 1 warning in 16.35s =========================
