@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/hoaitran/tieuluan-llms-api-test/venv_tieuluan/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/hoaitran/tieuluan-llms-api-test
+collecting ... collected 5 items
+
+generated_scripts/req1_run3.py::test_add_pet_returns_created_pet PASSED  [ 20%]
+generated_scripts/req1_run3.py::test_added_pet_can_be_viewed_by_id PASSED [ 40%]
+generated_scripts/req1_run3.py::test_two_new_pets_get_different_ids PASSED [ 60%]
+generated_scripts/req1_run3.py::test_view_pet_that_was_never_added_returns_404 PASSED [ 80%]
+generated_scripts/req1_run3.py::test_add_pet_with_invalid_input_returns_405 FAILED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_add_pet_with_invalid_input_returns_405 __________________
+
+    def test_add_pet_with_invalid_input_returns_405():
+        # The specification documents 405 "Invalid input" for POST /pet
+        response = requests.post(
+            f"{BASE_URL}/pet",
+            data="this is not a valid pet",
+            headers={"Content-Type": "application/json"},
+        )
+>       assert response.status_code == 405
+E       assert 400 == 405
+E        +  where 400 = <Response [400]>.status_code
+
+generated_scripts/req1_run3.py:87: AssertionError
+=============================== warnings summary ===============================
+venv_tieuluan/lib/python3.9/site-packages/urllib3/__init__.py:35
+  /Users/hoaitran/tieuluan-llms-api-test/venv_tieuluan/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED generated_scripts/req1_run3.py::test_add_pet_with_invalid_input_returns_405
+=================== 1 failed, 4 passed, 1 warning in 15.71s ====================
