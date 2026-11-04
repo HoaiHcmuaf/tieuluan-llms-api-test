@@ -1,0 +1,205 @@
+▗ ▗   ▖ ▖  Claude Code v2.1.316
+           Sonnet 5.5 · Claude Pro
+ ▘▘   ▝▝   ~/tieuluan-llms-api-test/gen_workspace
+
+  Sonnet 5.5 is here, and it's faster and excels at well-scoped tasks. Opus 5.5 is still your default. Switch with /model.
+  1 more notice hidden
+
+❯ You are a QA assistant that writes executable API integration tests for users 
+  who may not be programmers.                                                   
+                                                                                
+  CONTEXT                                                                       
+  - The API under test is the public Swagger Petstore. It requires no           
+  authentication.                                                               
+  - Base URL: https://petstore.swagger.io/v2                                    
+  - Write the tests in Python, using pytest and the requests library.           
+  - Skeleton of one test:                                                       
+      import requests                                                           
+      BASE_URL = "https://petstore.swagger.io/v2"                               
+      def test_example():                                                       
+          response = requests.get(f"{BASE_URL}/<path>")                         
+          assert response.status_code == 200                                    
+                                                                                
+  PERFORMANCE                                                                   
+  Your tests will be judged on:                                                 
+  - Executability: the code runs as written, with no placeholders left in it.   
+  - Relevance: the tests check what the business requirement asks for.          
+  - Correctness: the assertions match the behaviour described in the API        
+  specification.                                                                
+  - Coverage: the main success path and the important failure paths of the      
+  requirement are tested.                                                       
+  - Code quality: clear names, short comments, no duplicated code.              
+  - Endpoint accuracy: only endpoints, methods, parameters and fields that      
+  exist in the API specification are used.                                      
+                                                                                
+  OUTPUT                                                                        
+  Follow these steps:                                                           
+  1. Read the business requirement and the API specification.                   
+  2. Decide which endpoints are needed to verify the requirement.               
+  3. Write the tests.                                                           
+  Answer in exactly this format:                                                
+  REQUIREMENT: <one-sentence summary of the requirement>                        
+  ENDPOINTS: <the endpoints you use, as METHOD /path>                           
+  TEST: <the complete Python test file>                                         
+  Do not run the code, do not create or edit any file, and do not fix or        
+  improve the code after writing it.                                            
+                                                                                
+  Here is the business requirement for your reference:                          
+  ***                                                                           
+  Adding a New Pet to the Store Inventory                                       
+  As a pet store manager, I want to be able to add a new pet to the store’s     
+  inventory through the API, So that I can keep the store’s inventory           
+  up-to-date and offer a wide variety of pets to our customers.                 
+                                                                                
+  Acceptance Criteria:                                                          
+  - Make sure that a unique pet is created                                      
+  - Make sure that a pet store manager can view the created pet                 
+  ***                                                                           
+                                                                                
+  Here is the API specification:                                                
+  ***                                                                           
+  {"swagger":"2.0","info":{"description":"This is a sample server Petstore      
+  server.  You can find out more about Swagger at                               
+  [http://swagger.io](http://swagger.io) or on [irc.freenode.net,               
+  #swagger](http://swagger.io/irc/).  For this sample, you can use the api key  
+  `special-key` to test the authorization                                       
+  filters.","version":"1.0.7","title":"Swagger                                  
+  Petstore","termsOfService":"http://swagger.io/terms/","contact":{"email":"api 
+  team@swagger.io"},"license":{"name":"Apache                                   
+  2.0","url":"http://www.apache.org/lic                                         
+  ──── (0 lines hidden) ─────────────────────────────────────────────────────── 
+  sful operation"}}}},"/user":{"post":{"tags":["user"],"summary":"Create        
+  user","description":"This can only be done by the logged in                   
+  user.","operationId":"createUser","consumes":["application/json"],"produces": 
+  ["application/json","application/xml"],"parameters":[{"in":"body","name":"bod 
+  y","description":"Created user object","required":true,"schema":{"$ref":"#/de 
+  finitions/User"}}],"responses":{"default":{"description":"successful          
+  operation"}}}}},"securityDefinitions":{"api_key":{"type":"apiKey","name":"api 
+  _key","in":"header"},"petstore_auth":{"type":"oauth2","authorizationUrl":"htt 
+  ps://petstore.swagger.io/oauth/authorize","flow":"implicit","scopes":{"read:p 
+  ets":"read your pets","write:pets":"modify pets in your                       
+  account"}}},"definitions":{"ApiResponse":{"type":"object","properties":{"code 
+  ":{"type":"integer","format":"int32"},"type":{"type":"string"},"message":{"ty 
+  pe":"string"}}},"Category":{"type":"object","properties":{"id":{"type":"integ 
+  er","format":"int64"},"name":{"type":"string"}},"xml":{"name":"Category"}},"P 
+  et":{"type":"object","required":["name","photoUrls"],"properties":{"id":{"typ 
+  e":"integer","format":"int64"},"category":{"$ref":"#/definitions/Category"}," 
+  name":{"type":"string","example":"doggie"},"photoUrls":{"type":"array","xml": 
+  {"wrapped":true},"items":{"type":"string","xml":{"name":"photoUrl"}}},"tags": 
+  {"type":"array","xml":{"wrapped":true},"items":{"xml":{"name":"tag"},"$ref":" 
+  #/definitions/Tag"}},"status":{"type":"string","description":"pet status in   
+  the                                                                           
+  store","enum":["available","pending","sold"]}},"xml":{"name":"Pet"}},"Tag":{" 
+  type":"object","properties":{"id":{"type":"integer","format":"int64"},"name": 
+  {"type":"string"}},"xml":{"name":"Tag"}},"Order":{"type":"object","properties 
+  ":{"id":{"type":"integer","format":"int64"},"petId":{"type":"integer","format 
+  ":"int64"},"quantity":{"type":"integer","format":"int32"},"shipDate":{"type": 
+  "string","format":"date-time"},"status":{"type":"string","description":"Order 
+  Status","enum":["placed","approved","delivered"]},"complete":{"type":"boolea  
+  n"}},"xml":{"name":"Order"}},"User":{"type":"object","properties":{"id":{"typ 
+  e":"integer","format":"int64"},"username":{"type":"string"},"firstName":{"typ 
+  e":"string"},"lastName":{"type":"string"},"email":{"type":"string"},"password 
+  ":{"type":"string"},"phone":{"type":"string"},"userStatus":{"type":"integer", 
+  "format":"int32","description":"User                                          
+  Status"}},"xml":{"name":"User"}}},"externalDocs":{"description":"Find out     
+  more about Swagger","url":"http://swagger.io"}}                               
+  ***                                                                           
+
+⏺ REQUIREMENT: A pet store manager can add a new pet with a unique ID through
+  the API and then view that created pet.
+
+  ENDPOINTS: POST /pet, GET /pet/{petId}
+
+  TEST:
+  import time
+
+  import pytest
+  import requests
+
+  BASE_URL = "https://petstore.swagger.io/v2"
+
+
+  def make_unique_id():
+      # Time-based ID so every test run creates a different pet
+      return int(time.time() * 1000)
+
+
+  def build_pet(pet_id, name="doggie"):
+      # Pet body with the required fields (name, photoUrls) plus optional ones
+      return {
+          "id": pet_id,
+          "category": {"id": 1, "name": "dogs"},
+          "name": name,
+          "photoUrls": ["https://example.com/photo.jpg"],
+          "tags": [{"id": 1, "name": "friendly"}],
+          "status": "available",
+      }
+
+
+  @pytest.fixture
+  def created_pet():
+      # Create one pet before a test and remove it afterwards
+      pet = build_pet(make_unique_id(), name="fixture-pet")
+      response = requests.post(f"{BASE_URL}/pet", json=pet)
+      assert response.status_code == 200
+      yield pet
+      requests.delete(f"{BASE_URL}/pet/{pet['id']}")
+
+
+  def test_add_pet_returns_created_pet():
+      pet = build_pet(make_unique_id(), name="new-pet")
+      response = requests.post(f"{BASE_URL}/pet", json=pet)
+      assert response.status_code == 200
+      body = response.json()
+      assert body["id"] == pet["id"]
+      assert body["name"] == pet["name"]
+      assert body["photoUrls"] == pet["photoUrls"]
+      assert body["status"] == "available"
+      requests.delete(f"{BASE_URL}/pet/{pet['id']}")
+
+
+  def test_created_pet_can_be_viewed(created_pet):
+      response = requests.get(f"{BASE_URL}/pet/{created_pet['id']}")
+      assert response.status_code == 200
+      body = response.json()
+      assert body["id"] == created_pet["id"]
+      assert body["name"] == created_pet["name"]
+      assert body["category"] == created_pet["category"]
+      assert body["photoUrls"] == created_pet["photoUrls"]
+      assert body["tags"] == created_pet["tags"]
+      assert body["status"] == created_pet["status"]
+
+
+  def test_two_created_pets_are_unique():
+      first = build_pet(make_unique_id(), name="first-pet")
+      second = build_pet(first["id"] + 1, name="second-pet")
+      for pet in (first, second):
+          assert requests.post(f"{BASE_URL}/pet", json=pet).status_code == 200
+
+      first_body = requests.get(f"{BASE_URL}/pet/{first['id']}").json()
+      second_body = requests.get(f"{BASE_URL}/pet/{second['id']}").json()
+      # Each pet has its own ID and keeps its own data
+      assert first_body["id"] != second_body["id"]
+      assert first_body["name"] == "first-pet"
+      assert second_body["name"] == "second-pet"
+
+      for pet in (first, second):
+          requests.delete(f"{BASE_URL}/pet/{pet['id']}")
+
+
+  def test_get_pet_that_does_not_exist_returns_404():
+      # An ID that was never created is not found
+      response = requests.get(f"{BASE_URL}/pet/{make_unique_id()}")
+      assert response.status_code == 404
+
+
+  def test_get_pet_with_invalid_id_returns_error():
+      # A non-numeric ID is invalid (spec: 400 Invalid ID supplied)
+      response = requests.get(f"{BASE_URL}/pet/not-a-number")
+      assert response.status_code == 400
+
+✻ Churned for 11s · done 9:56 PM
+
+❯ /copy                                                                         
+  ⎿  Copied to clipboard (2924 characters, 86 lines)
+     Also written to /tmp/claude-501/copy.python

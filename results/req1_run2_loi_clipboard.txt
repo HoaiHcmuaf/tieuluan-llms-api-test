@@ -1,0 +1,8 @@
+cd ~/tieuluan-llms-api-test && source venv_tieuluan/bin/activate
+r=req1_run2
+pbpaste > generated_scripts/$r.py
+wc -l generated_scripts/$r.py
+head -3 generated_scripts/$r.py
+grep -c "REQUIREMENT:" generated_scripts/$r.py
+grep -c "def test_" generated_scripts/$r.py results/${r}_transcript.txt
+python -m py_compile generated_scripts/$r.py && echo "CU PHAP OK"

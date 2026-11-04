@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/hoaitran/tieuluan-llms-api-test/venv_tieuluan/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/hoaitran/tieuluan-llms-api-test
+collecting ... collected 5 items
+
+generated_scripts/req1_run2.py::test_add_pet_returns_created_pet PASSED  [ 20%]
+generated_scripts/req1_run2.py::test_created_pet_can_be_viewed PASSED    [ 40%]
+generated_scripts/req1_run2.py::test_two_created_pets_are_unique PASSED  [ 60%]
+generated_scripts/req1_run2.py::test_get_pet_that_does_not_exist_returns_404 PASSED [ 80%]
+generated_scripts/req1_run2.py::test_get_pet_with_invalid_id_returns_error FAILED [100%]
+
+=================================== FAILURES ===================================
+__________________ test_get_pet_with_invalid_id_returns_error __________________
+
+    def test_get_pet_with_invalid_id_returns_error():
+        # A non-numeric ID is invalid (spec: 400 Invalid ID supplied)
+        response = requests.get(f"{BASE_URL}/pet/not-a-number")
+>       assert response.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404]>.status_code
+
+generated_scripts/req1_run2.py:86: AssertionError
+=============================== warnings summary ===============================
+venv_tieuluan/lib/python3.9/site-packages/urllib3/__init__.py:35
+  /Users/hoaitran/tieuluan-llms-api-test/venv_tieuluan/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED generated_scripts/req1_run2.py::test_get_pet_with_invalid_id_returns_error
+=================== 1 failed, 4 passed, 1 warning in 14.88s ====================
