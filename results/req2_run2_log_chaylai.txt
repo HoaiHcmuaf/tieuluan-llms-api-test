@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/hoaitran/tieuluan-llms-api-test/venv_tieuluan/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/hoaitran/tieuluan-llms-api-test
+collecting ... collected 9 items
+
+generated_scripts/req2_run2.py::test_find_available_pets_returns_200_and_json_list PASSED [ 11%]
+generated_scripts/req2_run2.py::test_find_available_pets_returns_only_available_pets PASSED [ 22%]
+generated_scripts/req2_run2.py::test_find_by_each_valid_status_returns_matching_pets[available] PASSED [ 33%]
+generated_scripts/req2_run2.py::test_find_by_each_valid_status_returns_matching_pets[pending] PASSED [ 44%]
+generated_scripts/req2_run2.py::test_find_by_each_valid_status_returns_matching_pets[sold] PASSED [ 55%]
+generated_scripts/req2_run2.py::test_available_pets_follow_pet_schema PASSED [ 66%]
+generated_scripts/req2_run2.py::test_find_by_multiple_statuses_returns_only_those_statuses PASSED [ 77%]
+generated_scripts/req2_run2.py::test_find_by_invalid_status_returns_400 FAILED [ 88%]
+generated_scripts/req2_run2.py::test_find_without_status_returns_400 FAILED [100%]
+
+=================================== FAILURES ===================================
+___________________ test_find_by_invalid_status_returns_400 ____________________
+
+    def test_find_by_invalid_status_returns_400():
+        response = find_by_status("not_a_real_status")
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response [200]>.status_code
+
+generated_scripts/req2_run2.py:68: AssertionError
+_____________________ test_find_without_status_returns_400 _____________________
+
+    def test_find_without_status_returns_400():
+        response = requests.get(f"{BASE_URL}/pet/findByStatus", timeout=30)
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response [200]>.status_code
+
+generated_scripts/req2_run2.py:74: AssertionError
+=============================== warnings summary ===============================
+venv_tieuluan/lib/python3.9/site-packages/urllib3/__init__.py:35
+  /Users/hoaitran/tieuluan-llms-api-test/venv_tieuluan/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED generated_scripts/req2_run2.py::test_find_by_invalid_status_returns_400
+FAILED generated_scripts/req2_run2.py::test_find_without_status_returns_400
+=================== 2 failed, 7 passed, 1 warning in 13.45s ====================
