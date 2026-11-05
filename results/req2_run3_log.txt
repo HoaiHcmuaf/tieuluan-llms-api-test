@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/hoaitran/tieuluan-llms-api-test/venv_tieuluan/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/hoaitran/tieuluan-llms-api-test
+collecting ... collected 7 items
+
+generated_scripts/req2_run3.py::test_find_available_pets_returns_only_available_pets PASSED [ 14%]
+generated_scripts/req2_run3.py::test_available_pets_have_required_fields PASSED [ 28%]
+generated_scripts/req2_run3.py::test_find_pets_for_each_valid_status[available] PASSED [ 42%]
+generated_scripts/req2_run3.py::test_find_pets_for_each_valid_status[pending] PASSED [ 57%]
+generated_scripts/req2_run3.py::test_find_pets_for_each_valid_status[sold] PASSED [ 71%]
+generated_scripts/req2_run3.py::test_find_pets_with_multiple_statuses PASSED [ 85%]
+generated_scripts/req2_run3.py::test_find_pets_with_invalid_status_returns_400 FAILED [100%]
+
+=================================== FAILURES ===================================
+________________ test_find_pets_with_invalid_status_returns_400 ________________
+
+    def test_find_pets_with_invalid_status_returns_400():
+        # Failure path: a value outside the enum is "Invalid status value"
+        response = find_pets_by_status(["not_a_real_status"])
+    
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response [200]>.status_code
+
+generated_scripts/req2_run3.py:67: AssertionError
+=============================== warnings summary ===============================
+venv_tieuluan/lib/python3.9/site-packages/urllib3/__init__.py:35
+  /Users/hoaitran/tieuluan-llms-api-test/venv_tieuluan/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED generated_scripts/req2_run3.py::test_find_pets_with_invalid_status_returns_400
+==================== 1 failed, 6 passed, 1 warning in 9.92s ====================

@@ -1,0 +1,8 @@
+CHAN DOAN: 05/11/2026 15:22:04
+--- SPEC: cac response khai bao cua GET /pet/findByStatus ---
+{'200': 'successful operation', '400': 'Invalid status value'}
+--- API THAT: status khong hop le (goi 2 lan) ---
+lan 1: HTTP 200
+[]
+lan 2: HTTP 200
+[]

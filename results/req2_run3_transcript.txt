@@ -1,0 +1,184 @@
+▗ ▗   ▖ ▖  Claude Code v2.1.318
+           Sonnet 5.5 · Claude Pro
+ ▘▘   ▝▝   ~/tieuluan-llms-api-test/gen_workspace
+
+
+❯ You are a QA assistant that writes executable API integration tests for users 
+  who may not be programmers.                                                   
+                                                                                
+  CONTEXT                                                                       
+  - The API under test is the public Swagger Petstore. It requires no           
+  authentication.                                                               
+  - Base URL: https://petstore.swagger.io/v2                                    
+  - Write the tests in Python, using pytest and the requests library.           
+  - Skeleton of one test:                                                       
+      import requests                                                           
+      BASE_URL = "https://petstore.swagger.io/v2"                               
+      def test_example():                                                       
+          response = requests.get(f"{BASE_URL}/<path>")                         
+          assert response.status_code == 200                                    
+                                                                                
+  PERFORMANCE                                                                   
+  Your tests will be judged on:                                                 
+  - Executability: the code runs as written, with no placeholders left in it.   
+  - Relevance: the tests check what the business requirement asks for.          
+  - Correctness: the assertions match the behaviour described in the API        
+  specification.                                                                
+  - Coverage: the main success path and the important failure paths of the      
+  requirement are tested.                                                       
+  - Code quality: clear names, short comments, no duplicated code.              
+  - Endpoint accuracy: only endpoints, methods, parameters and fields that      
+  exist in the API specification are used.                                      
+                                                                                
+  OUTPUT                                                                        
+  Follow these steps:                                                           
+  1. Read the business requirement and the API specification.                   
+  2. Decide which endpoints are needed to verify the requirement.               
+  3. Write the tests.                                                           
+  Answer in exactly this format:                                                
+  REQUIREMENT: <one-sentence summary of the requirement>                        
+  ENDPOINTS: <the endpoints you use, as METHOD /path>                           
+  TEST: <the complete Python test file>                                         
+  Do not run the code, do not create or edit any file, and do not fix or        
+  improve the code after writing it.                                            
+                                                                                
+  Here is the business requirement for your reference:                          
+  ***                                                                           
+  As a customer, I want to find pets by their status, so that I can see which   
+  pets are available.                                                           
+                                                                                
+  ***                                                                           
+                                                                                
+  Here is the API specification:                                                
+  ***                                                                           
+  {"swagger":"2.0","info":{"description":"This is a sample server Petstore      
+  server.  You can find out more about Swagger at                               
+  [http://swagger.io](http://swagger.io) or on [irc.freenode.net,               
+  #swagger](http://swagger.io/irc/).  For this sample, you can use the api key  
+  `special-key` to test the authorization                                       
+  filters.","version":"1.0.7","title":"Swagger                                  
+  Petstore","termsOfService":"http://swagger.io/terms/","contact":{"email":"api 
+  team@swagger.io"},"license":{"name":"Apache 2.0","url":"http://www.apache.org 
+  /licenses/LICENSE-2.0.html"}},"host":"petstore.swagger.io","basePath":"/v2"," 
+  tags":[{"name":"pet","description":"Everything about your                     
+  Pets","externalDocs":{"description":"Find out                                 
+  more","url":"http://swagger.io"}},{"name":"store","description":"Access to    
+  Petstore orders"},{"n                                                         
+  ──── (0 lines hidden) ─────────────────────────────────────────────────────── 
+  sful operation"}}}},"/user":{"post":{"tags":["user"],"summary":"Create        
+  user","description":"This can only be done by the logged in                   
+  user.","operationId":"createUser","consumes":["application/json"],"produces": 
+  ["application/json","application/xml"],"parameters":[{"in":"body","name":"bod 
+  y","description":"Created user object","required":true,"schema":{"$ref":"#/de 
+  finitions/User"}}],"responses":{"default":{"description":"successful          
+  operation"}}}}},"securityDefinitions":{"api_key":{"type":"apiKey","name":"api 
+  _key","in":"header"},"petstore_auth":{"type":"oauth2","authorizationUrl":"htt 
+  ps://petstore.swagger.io/oauth/authorize","flow":"implicit","scopes":{"read:p 
+  ets":"read your pets","write:pets":"modify pets in your                       
+  account"}}},"definitions":{"ApiResponse":{"type":"object","properties":{"code 
+  ":{"type":"integer","format":"int32"},"type":{"type":"string"},"message":{"ty 
+  pe":"string"}}},"Category":{"type":"object","properties":{"id":{"type":"integ 
+  er","format":"int64"},"name":{"type":"string"}},"xml":{"name":"Category"}},"P 
+  et":{"type":"object","required":["name","photoUrls"],"properties":{"id":{"typ 
+  e":"integer","format":"int64"},"category":{"$ref":"#/definitions/Category"}," 
+  name":{"type":"string","example":"doggie"},"photoUrls":{"type":"array","xml": 
+  {"wrapped":true},"items":{"type":"string","xml":{"name":"photoUrl"}}},"tags": 
+  {"type":"array","xml":{"wrapped":true},"items":{"xml":{"name":"tag"},"$ref":" 
+  #/definitions/Tag"}},"status":{"type":"string","description":"pet status in   
+  the                                                                           
+  store","enum":["available","pending","sold"]}},"xml":{"name":"Pet"}},"Tag":{" 
+  type":"object","properties":{"id":{"type":"integer","format":"int64"},"name": 
+  {"type":"string"}},"xml":{"name":"Tag"}},"Order":{"type":"object","properties 
+  ":{"id":{"type":"integer","format":"int64"},"petId":{"type":"integer","format 
+  ":"int64"},"quantity":{"type":"integer","format":"int32"},"shipDate":{"type": 
+  "string","format":"date-time"},"status":{"type":"string","description":"Order 
+  Status","enum":["placed","approved","delivered"]},"complete":{"type":"boolea  
+  n"}},"xml":{"name":"Order"}},"User":{"type":"object","properties":{"id":{"typ 
+  e":"integer","format":"int64"},"username":{"type":"string"},"firstName":{"typ 
+  e":"string"},"lastName":{"type":"string"},"email":{"type":"string"},"password 
+  ":{"type":"string"},"phone":{"type":"string"},"userStatus":{"type":"integer", 
+  "format":"int32","description":"User                                          
+  Status"}},"xml":{"name":"User"}}},"externalDocs":{"description":"Find out     
+  more about Swagger","url":"http://swagger.io"}}                               
+  ***                                                                           
+
+⏺ REQUIREMENT: As a customer, I want to find pets by their status, so that I can
+  see which pets are available.
+
+  ENDPOINTS: GET /pet/findByStatus
+
+  TEST:
+  import pytest
+  import requests
+
+  BASE_URL = "https://petstore.swagger.io/v2"
+  FIND_BY_STATUS_URL = f"{BASE_URL}/pet/findByStatus"
+  VALID_STATUSES = ["available", "pending", "sold"]
+
+
+  def find_pets_by_status(statuses):
+      """Call GET /pet/findByStatus with one or more status values."""
+      return requests.get(FIND_BY_STATUS_URL, params={"status": statuses},
+  timeout=30)
+
+
+  def test_find_available_pets_returns_only_available_pets():
+      # Main path of the requirement: the customer looks for available pets
+      response = find_pets_by_status(["available"])
+
+      assert response.status_code == 200
+      pets = response.json()
+      assert isinstance(pets, list)
+      assert len(pets) > 0
+      for pet in pets:
+          assert pet["status"] == "available"
+
+
+  def test_available_pets_have_required_fields():
+      # The Pet schema requires "name" and "photoUrls"
+      response = find_pets_by_status(["available"])
+
+      assert response.status_code == 200
+      pets = response.json()
+      assert len(pets) > 0
+      for pet in pets:
+          assert "name" in pet
+          assert isinstance(pet["photoUrls"], list)
+
+
+  @pytest.mark.parametrize("status", VALID_STATUSES)
+  def test_find_pets_for_each_valid_status(status):
+      # Every status in the enum must return only pets with that status
+      response = find_pets_by_status([status])
+
+      assert response.status_code == 200
+      pets = response.json()
+      assert isinstance(pets, list)
+      for pet in pets:
+          assert pet["status"] == status
+
+
+  def test_find_pets_with_multiple_statuses():
+      # Several status values can be sent at once (collectionFormat: multi)
+      wanted = ["available", "pending"]
+      response = find_pets_by_status(wanted)
+
+      assert response.status_code == 200
+      pets = response.json()
+      assert isinstance(pets, list)
+      assert len(pets) > 0
+      for pet in pets:
+          assert pet["status"] in wanted
+
+
+  def test_find_pets_with_invalid_status_returns_400():
+      # Failure path: a value outside the enum is "Invalid status value"
+      response = find_pets_by_status(["not_a_real_status"])
+
+      assert response.status_code == 400
+
+✻ Cooked for 7s · done 3:06 PM
+
+❯ /copy                                                                         
+  ⎿  Copied to clipboard (2081 characters, 67 lines)
+     Also written to /tmp/claude-501/copy.python
